@@ -5,7 +5,7 @@ export function NewButton({ onClick }) {
   return (
     <button
       onClick={onClick}
-      className="relative overflow-hidden rounded-xl bg-linear-to-r sfrom-[#8e2de2] to-[#4a00e0] text-stone-100 font-medium text-base tracking-wide cursor-pointer active:scale-95 transition-transform before:content-[''] before:absolute before:top-0 before:-left-[10%] before:w-[120%] before:h-full before:bg-stone-900 before:skew-x-[30deg] before:transition-transform before:duration-400 before:ease-[cubic-bezier(0.3,1,0.8,1)] hover:before:translate-x-full"
+      className="relative overflow-hidden rounded-xl bg-linear-to-r sfrom-[#8e2de2] to-[#4a00e0] text-stone-100 font-medium text-base tracking-wide cursor-pointer active:scale-95 transition-transform before:content-[''] before:absolute before:top-0 before:left-[-10%] before:w-[120%] before:h-full before:bg-stone-900 before:skew-x-30 before:transition-transform before:duration-400 before:ease-[cubic-bezier(0.3,1,0.8,1)] hover:before:translate-x-full"
     >
       <span className="relative z-10 inline-flex items-center px-5 py-3">
         <svg
