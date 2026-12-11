@@ -8,8 +8,7 @@ export function HamButton({onToggle}){
 </button>
 }
 export function HamBarger({isOpen}){
-  if (!isOpen) return null; 
-  return <aside className="fixed flex left-0 top-16 w-60 bottom-0 z-67 flex-col gap-1 pt-1 pb-1 pr-0 overflow-auto shadow-lg bg-stone-800"></aside>
+  return <aside className={`fixed ${isOpen?"translate-x-0":"-translate-x-full"} transition duration-150 flex left-0 top-16 w-60 bottom-0 z-67 flex-col gap-1 pt-1 pb-1 pr-0 overflow-auto shadow-lg bg-stone-800`}></aside>
 }
 export function Header({onToggle}){
   return(
