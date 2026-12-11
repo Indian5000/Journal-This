@@ -15,7 +15,7 @@ export function Header({onToggle}){
   return(
     <header className="fixed top-0 left-0 right-0 w-screen h-16 bg-stone-900 border-b border-stone-800 px-6 flex items-center justify-between z-69 shadow-sm">
       <HamButton onToggle={onToggle}/>
-      <div className="text-gray-100">Journal This</div>
+      <div className="text-gray-100 font-array text-6xl">Journal This</div>
     </header>);
 }
 export default function Main(){
