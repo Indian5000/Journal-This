@@ -21,11 +21,21 @@ export function NewButton({ onClick }) {
     </button>
   );
 }
-export function HamButton({onToggle}){
-  return <button onClick={onToggle} className="flex items-center justify-center bg-amber-500 hover:bg-amber-700 transition-all h-10 w-10 rounded-lg shadow-sm shadow-gray-500"><svg xmlns="http://www.w3.org/2000/svg" x="0px" y="0px" viewBox="0 0 24 24">
-<path d="M 2 5 L 2 7 L 22 7 L 22 5 L 2 5 z M 2 11 L 2 13 L 22 13 L 22 11 L 2 11 z M 2 17 L 2 19 L 22 19 L 22 17 L 2 17 z"></path>
-</svg>
-</button>
+export function HamButton({ isOpen, onToggle }) {
+  return (
+    /* Design from Uiverse.io by Shubh0408 */
+    <label className="w-9 h-10 cursor-pointer flex flex-col items-center justify-center">
+      <input
+        className="hidden peer"
+        type="checkbox"
+        checked={isOpen}
+        onChange={onToggle}
+      />
+      <div className="w-[50%] h-0.5 bg-stone-100 rounded-sm transition-all duration-300 origin-left translate-y-[0.45rem] peer-checked:-rotate-45"></div>
+      <div className="w-[50%] h-0.5 bg-stone-100 rounded-md transition-all duration-300 origin-center peer-checked:hidden"></div>
+      <div className="w-[50%] h-0.5 bg-stone-100 rounded-md transition-all duration-300 origin-left translate-y-[-0.45rem] peer-checked:rotate-45"></div>
+    </label>
+  );
 }
 export function HamBarger({isOpen}){
   return <aside className={`fixed ${isOpen?"translate-x-0":"-translate-x-full"} transition duration-150 flex left-0 top-16 w-60 bottom-0 z-67 flex-col gap-1 pt-1 pb-1 pr-0 overflow-auto shadow-lg bg-stone-800`}></aside>
