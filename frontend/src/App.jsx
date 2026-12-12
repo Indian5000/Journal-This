@@ -49,6 +49,13 @@ export function NewButton({ onClick }) {
     </button>
   );
 }
+export function Footer(){
+  return(
+    <footer className="fixed bottom-0 left-0 right-0 w-screen h-12 bg-stone-900 border-b border-stone-800 px-6 flex items-center justify-between z-66 shadow-sm">
+
+    </footer>
+  )
+}
 export function CloseButton({ onClick, className = "" }) {
   return (
     <button
@@ -92,6 +99,7 @@ export default function Main(){
       <Header onToggle={HamburgerLink} newClick={NewLink} isOpen={isOpen}/>
       <HamBarger isOpen={isOpen}/>
       <Write Toggle={isWrite} OnClose={NewLink}/>
+      <Footer/>
     </div>
     
   )
