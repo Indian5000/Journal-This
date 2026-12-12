@@ -67,18 +67,15 @@ export function CloseButton({ onClick, className = "" }) {
   );
 }
 export function Write({Toggle,OnClose}){
-  if(!Toggle) {return(null)}
-  else{
   return(
-    <div className="fixed h-screen w-screen bg-black/70 z-420 backdrop-blur-[2px]">
-      <div className="fixed top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 h-6/7 w-6/7 flex-row object-center bg-stone-950 rounded-lg z-421 border-stone-700 border shadow-mist-800 shadow">
+    <div className={`fixed ${Toggle?"opacity-100 pointer-events-auto":"opacity-0 pointer-events-none"} duration-150 h-screen w-screen bg-black/70 z-420 backdrop-blur-[2px]`}>
+      <div className={`fixed ${Toggle?"scale-100":"scale-90"} duration-100 top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 h-6/7 w-6/7 flex-row object-center bg-stone-950 rounded-lg z-421 border-stone-700 border shadow-mist-800 shadow`}>
         <div className="fixed bg-stone-900 w-full h-1/11 rounded-t-lg flex items-center justify-end">
           <CloseButton onClick={OnClose} className="h-full! w-auto! aspect-square" />
         </div>
       </div>
     </div>
   )
-  }
 }
 export default function Main(){
   const[isOpen, setOpen]=useState(false);
