@@ -1,26 +1,5 @@
 import './App.css';
 import { useState } from 'react';
-
-export function NewButton({ onClick }) {
-  return (
-    <button
-      onClick={onClick}
-      className="relative overflow-hidden rounded-xl bg-linear-to-r from-[#8e2de2] to-[#4a00e0] text-stone-100 font-medium text-base tracking-wide cursor-pointer active:scale-95 transition-transform before:content-[''] before:absolute before:top-0 before:left-[-10%] before:w-[120%] before:h-full before:bg-stone-900 before:skew-x-30 before:transition-transform before:duration-400 before:ease-[cubic-bezier(0.3,1,0.8,1)] hover:before:translate-x-full"
-    >
-      <span className="relative z-10 inline-flex items-center px-5 py-3">
-        <svg
-          viewBox="0 0 24 24"
-          className="w-5 h-5 mr-2"
-          fill="currentColor"
-          xmlns="http://www.w3.org/2000/svg"
-        >
-          <path d="M3 17.25V21h3.75L17.81 9.94l-3.75-3.75L3 17.25zM20.71 7.04a1.003 1.003 0 0 0 0-1.42l-2.34-2.34a1.003 1.003 0 0 0-1.42 0l-1.83 1.83 3.75 3.75 1.84-1.82z" />
-        </svg>
-        New
-      </span>
-    </button>
-  );
-}
 export function HamButton({ isOpen, onToggle }) {
   return (
     /* Design from Uiverse.io by Shubh0408 */
@@ -50,6 +29,27 @@ export function Header({onToggle}){
       <div className="text-gray-100 font-array text-6xl">Journal This</div>
     </header>);
 }
+export function NewButton({ onClick }) {
+  return (
+    <button
+      onClick={onClick}
+      className="relative overflow-hidden rounded-xl bg-linear-to-r from-[#8e2de2] to-[#4a00e0] text-stone-100 font-medium text-base tracking-wide cursor-pointer active:scale-95 transition-transform before:content-[''] before:absolute before:top-0 before:left-[-10%] before:w-[120%] before:h-full before:bg-stone-900 before:skew-x-30 before:transition-transform before:duration-400 before:ease-[cubic-bezier(0.3,1,0.8,1)] hover:before:translate-x-full"
+    >
+      <span className="relative z-10 inline-flex items-center px-5 py-3">
+        <svg
+          viewBox="0 0 24 24"
+          className="w-5 h-5 mr-2"
+          fill="currentColor"
+          xmlns="http://www.w3.org/2000/svg"
+        >
+          <path d="M3 17.25V21h3.75L17.81 9.94l-3.75-3.75L3 17.25zM20.71 7.04a1.003 1.003 0 0 0 0-1.42l-2.34-2.34a1.003 1.003 0 0 0-1.42 0l-1.83 1.83 3.75 3.75 1.84-1.82z" />
+        </svg>
+        New
+      </span>
+    </button>
+  );
+}
+
 export default function Main(){
   const[isOpen, setOpen]=useState(false);
   function HamburgerLink() {
