@@ -19,11 +19,11 @@ export function HamButton({ isOpen, onToggle }) {
 export function HamBarger({isOpen}){
   return <aside className={`fixed ${isOpen?"translate-x-0":"-translate-x-full"} transition duration-150 flex left-0 top-16 w-60 bottom-0 z-67 flex-col gap-1 pt-1 pb-1 pr-0 overflow-auto shadow-lg bg-stone-800`}></aside>
 }
-export function Header({onToggle, newClick}){
+export function Header({onToggle, newClick, isOpen}){
   return(
     <header className="fixed top-0 left-0 right-0 w-screen h-16 bg-stone-900 border-b border-stone-800 px-6 flex items-center justify-between z-69 shadow-sm">
       <div className="flex items-center gap-3">
-        <HamButton onToggle={onToggle}/>
+        <HamButton onToggle={onToggle} isOpen={isOpen}/>
         <NewButton onClick={newClick}/>
       </div>
       <div className="text-gray-100 font-array text-6xl">Journal This</div>
@@ -88,7 +88,7 @@ export default function Main(){
   }
   return(
     <div className="min-h-screen bg-stone-950">
-      <Header onToggle={HamburgerLink} newClick={NewLink}/>
+      <Header onToggle={HamburgerLink} newClick={NewLink} isOpen={isOpen}/>
       <HamBarger isOpen={isOpen}/>
       <Write Toggle={isWrite} OnClose={NewLink}/>
     </div>
