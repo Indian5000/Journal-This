@@ -19,12 +19,12 @@ export function HamButton({ isOpen, onToggle }) {
 export function HamBarger({isOpen}){
   return <aside className={`fixed ${isOpen?"translate-x-0":"-translate-x-full"} transition duration-150 flex left-0 top-16 w-60 bottom-0 z-67 flex-col gap-1 pt-1 pb-1 pr-0 overflow-auto shadow-lg bg-stone-800`}></aside>
 }
-export function Header({onToggle}){
+export function Header({onToggle, newClick}){
   return(
     <header className="fixed top-0 left-0 right-0 w-screen h-16 bg-stone-900 border-b border-stone-800 px-6 flex items-center justify-between z-69 shadow-sm">
       <div className="flex items-center gap-3">
         <HamButton onToggle={onToggle}/>
-        <NewButton />
+        <NewButton onClick={newClick}/>
       </div>
       <div className="text-gray-100 font-array text-6xl">Journal This</div>
     </header>);
@@ -49,16 +49,51 @@ export function NewButton({ onClick }) {
     </button>
   );
 }
+export function CloseButton({ onClick, className = "" }) {
+  return (
+    <button
+      type="button"
+      onClick={onClick}
+      aria-label="Close"
+      className={`group relative w-10 h-10 rounded-md hover:bg-red-600 active:bg-red-800 transition-colors duration-300 cursor-pointer ${className}`}
+    >
+      <span className="absolute top-1/2 left-1/2 w-5 h-[1.5px] bg-stone-100 -translate-x-1/2 -translate-y-1/2 rotate-45" />
+      <span className="absolute top-1/2 left-1/2 w-5 h-[1.5px] bg-stone-100 -translate-x-1/2 -translate-y-1/2 -rotate-45" />
 
+      <div className="pointer-events-none absolute -top-9 left-1/2 -translate-x-1/2 px-2.5 py-1 rounded bg-stone-950 border border-stone-800 text-stone-100 text-xs whitespace-nowrap opacity-0 transition-opacity duration-200 delay-200 group-hover:opacity-100">
+        Close
+      </div>
+    </button>
+  );
+}
+export function Write({Toggle,OnClose}){
+  if(!Toggle) {return(null)}
+  else{
+  return(
+    <div className="fixed h-screen w-screen bg-black/70 z-420 backdrop-blur-[2px]">
+      <div className="fixed top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 h-6/7 w-6/7 flex-row object-center bg-stone-950 rounded-lg z-421 border-stone-700 border shadow-mist-800 shadow">
+        <div className="fixed bg-stone-900 w-full h-1/11 rounded-t-lg flex items-center justify-end">
+          <CloseButton onClick={OnClose} className="h-full! w-auto! aspect-square" />
+        </div>
+      </div>
+    </div>
+  )
+  }
+}
 export default function Main(){
   const[isOpen, setOpen]=useState(false);
+  const[isWrite, setWrite]=useState(false);
   function HamburgerLink() {
     setOpen(!isOpen);
   }
+  function NewLink(){
+    setWrite(!isWrite);
+  }
   return(
     <div className="min-h-screen bg-stone-950">
-      <Header onToggle={HamburgerLink}/>
+      <Header onToggle={HamburgerLink} newClick={NewLink}/>
       <HamBarger isOpen={isOpen}/>
+      <Write Toggle={isWrite} OnClose={NewLink}/>
     </div>
     
   )
