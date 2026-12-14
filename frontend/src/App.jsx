@@ -73,6 +73,18 @@ export function CloseButton({ onClick, className = "" }) {
     </button>
   );
 }
+// Adapted from Uiverse.io
+export function SaveButton({ onClick, className = "" }) {
+  return (
+    <button
+      type="button"
+      onClick={onClick}
+      className={`cursor-pointer rounded-md bg-amber-500 hover:bg-amber-400 px-5 py-2.5 text-sm font-bold tracking-wide text-stone-950 shadow-[0_5px_0_0_#b45309] transition-all duration-100 ease-in-out active:translate-y-[5px] active:shadow-none ${className}`}
+    >
+      Save
+    </button>
+  );
+}
 export function Write({Toggle,OnClose}){
   return(
     <div className={`fixed ${Toggle?"opacity-100 pointer-events-auto":"opacity-0 pointer-events-none"} duration-150 h-screen w-screen bg-black/70 z-420 backdrop-blur-[2px]`}>
@@ -80,6 +92,9 @@ export function Write({Toggle,OnClose}){
         <div className="fixed bg-stone-900 w-full h-1/11 rounded-t-lg flex items-center justify-between">
           <div className="p-2 font-array-wide text-3xl text-slate-200">Create New Journal Entry</div>
           <CloseButton onClick={OnClose} className="h-full! w-auto! aspect-square" />
+        </div>
+        <div className="fixed w-full h-1/12 bg-stone-900 bottom-0 rounded-b-md flex items-center justify-end object-center">
+          <SaveButton className="scale-90 mb-1"/>
         </div>
       </div>
     </div>
