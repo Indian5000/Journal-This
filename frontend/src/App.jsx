@@ -79,7 +79,7 @@ export function SaveButton({ onClick, className = "" }) {
     <button
       type="button"
       onClick={onClick}
-      className={`cursor-pointer rounded-md bg-amber-500 hover:bg-amber-400 px-5 py-2.5 text-sm font-bold tracking-wide text-stone-950 shadow-[0_5px_0_0_#b45309] transition-all duration-100 ease-in-out active:translate-y-[5px] active:shadow-none ${className}`}
+      className={`cursor-pointer rounded-md bg-amber-500 hover:bg-amber-400 px-5 py-2.5 text-sm font-bold tracking-wide text-stone-950 shadow-[0_5px_0_0_#b45309] transition-all duration-100 ease-in-out active:translate-y-1.25 active:shadow-none ${className}`}
     >
       Save
     </button>
