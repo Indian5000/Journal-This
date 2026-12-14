@@ -26,7 +26,7 @@ export function Header({onToggle, newClick, isOpen}){
         <HamButton onToggle={onToggle} isOpen={isOpen}/>
         <NewButton onClick={newClick}/>
       </div>
-      <div className="text-gray-100 font-array text-6xl">Journal This</div>
+      <div className="text-gray-100 font-array text-5xl leading-none tracking-tight">Journal This</div>
     </header>);
 }
 export function NewButton({ onClick }) {
@@ -51,8 +51,8 @@ export function NewButton({ onClick }) {
 }
 export function Footer(){
   return(
-    <footer className="fixed bottom-0 left-0 right-0 w-screen h-12 bg-stone-900 border-b border-stone-800 px-6 flex items-center justify-between z-66 shadow-sm">
-
+    <footer className="fixed bottom-0 left-0 right-0 w-screen h-12 bg-stone-900 border-b border-stone-800 px-6 flex items-center justify-end z-66 shadow-sm">
+      <div className="text-xs text-stone-500">Made with ♥ by Indian5000</div>
     </footer>
   )
 }
