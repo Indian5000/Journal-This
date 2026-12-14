@@ -86,6 +86,7 @@ export function SaveButton({ onClick, className = "" }) {
   );
 }
 export function Write({Toggle,OnClose}){
+  //Formatting Buttons and Extras Buttons(Extras using only Base and Idle)
   const ButtBase    = "inline-flex size-8 items-center justify-center rounded-md border font-mono text-base shadow-md shadow-black/70 transition-all duration-100 cursor-pointer  active:translate-y-0.5 active:shadow-none active:inset-shadow-sm active:inset-shadow-black/80";
   const ButtActive  = "bg-amber-500/15 text-amber-400 border-amber-500/40 border-t-amber-400/60 hover:bg-amber-500/20";
   const ButtIdle    = "bg-stone-900 text-stone-400 border-stone-800 border-t-stone-700 hover:bg-stone-800 hover:text-stone-100";
@@ -112,26 +113,52 @@ export function Write({Toggle,OnClose}){
           <CloseButton onClick={OnClose} className="h-full! w-auto! aspect-square" />
         </div>
         <div className="fixed w-full h-1/12 bg-stone-900 bottom-0 rounded-b-md flex items-center justify-between object-center">
-          <div className="flex items-center gap-1 rounded-lg bg-stone-950 p-1 border border-stone-800 ml-1">
-            <button
-              type="button"
-              onClick={() => FormatKey("bold")}
-              className={`${ButtBase} font-bold ${Format.bold ? ButtActive : ButtIdle}`}>
-              B
-            </button>
-            <button
-              type="button"
-              onClick={() => FormatKey("italic")}
-              className={`${ButtBase} italic ${Format.italic ? ButtActive : ButtIdle}`}>
-              I
-            </button>
-            <button
-              type="button"
-              onClick={() => FormatKey("underline")}
-              className={`${ButtBase} underline underline-offset-2 ${Format.underline ? ButtActive : ButtIdle}`}>
-              U
-            </button>
-          </div>
+        <div className="flex justify-center items-center">
+            <div className="flex items-center gap-1 rounded-lg bg-stone-950 p-1 border border-stone-800 ml-1">
+              <button
+                type="button"
+                onClick={() => FormatKey("bold")}
+                className={`${ButtBase} font-bold ${Format.bold ? ButtActive : ButtIdle}`}>
+                B
+              </button>
+              <button
+                type="button"
+                onClick={() => FormatKey("italic")}
+                className={`${ButtBase} italic ${Format.italic ? ButtActive : ButtIdle}`}>
+                I
+              </button>
+              <button
+                type="button"
+                onClick={() => FormatKey("underline")}
+                className={`${ButtBase} underline underline-offset-2 ${Format.underline ? ButtActive : ButtIdle}`}>
+                U
+              </button>
+            </div>
+            <div className="flex items-center gap-1 rounded-lg bg-stone-950 p-1 border border-stone-800 ml-1">
+              <button
+                type="button"
+                className={`${ButtBase} font-bold ${ButtIdle}`}>
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="size-6">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M6.827 6.175A2.31 2.31 0 0 1 5.186 7.23c-.38.054-.757.112-1.134.175C2.999 7.58 2.25 8.507 2.25 9.574V18a2.25 2.25 0 0 0 2.25 2.25h15A2.25 2.25 0 0 0 21.75 18V9.574c0-1.067-.75-1.994-1.802-2.169a47.865 47.865 0 0 0-1.134-.175 2.31 2.31 0 0 1-1.64-1.055l-.822-1.316a2.192 2.192 0 0 0-1.736-1.039 48.774 48.774 0 0 0-5.232 0 2.192 2.192 0 0 0-1.736 1.039l-.821 1.316Z" />
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M16.5 12.75a4.5 4.5 0 1 1-9 0 4.5 4.5 0 0 1 9 0ZM18.75 10.5h.008v.008h-.008V10.5Z" />
+                </svg>
+              </button>
+              <button
+                type="button"
+                className={`${ButtBase} font-bold ${ButtIdle}`}>
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="size-6">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M12 6v6h4.5m4.5 0a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z" />
+                </svg>
+              </button>
+              <button
+                type="button"
+                className={`${ButtBase} font-bold ${ButtIdle}`}>
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="size-6">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M12 18.75a6 6 0 0 0 6-6v-1.5m-6 7.5a6 6 0 0 1-6-6v-1.5m6 7.5v3.75m-3.75 0h7.5M12 15.75a3 3 0 0 1-3-3V4.5a3 3 0 1 1 6 0v8.25a3 3 0 0 1-3 3Z" />
+                </svg>
+              </button>
+            </div>
+        </div>
           <SaveButton className="scale-90 mb-1"/>
         </div>
       </div>
