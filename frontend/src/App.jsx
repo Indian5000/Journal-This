@@ -113,7 +113,7 @@ export function Write({Toggle,OnClose}){
           <CloseButton onClick={OnClose} className="h-full! w-auto! aspect-square" />
         </div>
         <div className="fixed w-full h-1/12 bg-stone-900 bottom-0 rounded-b-md flex items-center justify-between object-center">
-        <div className="flex justify-center items-center">
+          <div className="flex justify-center items-center">
             <div className="flex items-center gap-1 rounded-lg bg-stone-950 p-1 border border-stone-800 ml-1">
               <button
                 type="button"
@@ -188,7 +188,7 @@ export function Write({Toggle,OnClose}){
                 </svg>
               </button>
             </div>
-        </div>
+          </div>
           <SaveButton className="scale-90 mb-1"/>
         </div>
       </div>
