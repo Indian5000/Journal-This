@@ -90,6 +90,7 @@ export function Write({Toggle,OnClose}){
   const ButtBase    = "inline-flex size-8 items-center justify-center rounded-md border font-mono text-base shadow-md shadow-black/70 transition-all duration-100 cursor-pointer  active:translate-y-0.5 active:shadow-none active:inset-shadow-sm active:inset-shadow-black/80";
   const ButtActive  = "bg-amber-500/15 text-amber-400 border-amber-500/40 border-t-amber-400/60 hover:bg-amber-500/20";
   const ButtIdle    = "bg-stone-900 text-stone-400 border-stone-800 border-t-stone-700 hover:bg-stone-800 hover:text-stone-100";
+  const isActive = false
   const [Format, setformat]=
     useState({
       bold:false,
@@ -108,13 +109,60 @@ export function Write({Toggle,OnClose}){
   return(
     <div className={`fixed ${Toggle?"opacity-100 pointer-events-auto":"opacity-0 pointer-events-none"} duration-150 h-screen w-screen bg-black/70 z-420 backdrop-blur-[2px]`}>
       <div className={`fixed ${Toggle?"scale-100":"scale-90"} duration-100 top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 h-6/7 w-6/7 flex-row object-center bg-stone-950 rounded-lg z-421 border-stone-700 border shadow-mist-800 shadow`}>
-        <div className="fixed bg-stone-900 w-full h-1/11 rounded-t-lg flex items-center justify-between">
+        <div className="header fixed bg-stone-900 w-full h-1/11 rounded-t-lg flex items-center justify-between">
           <div className="p-2 font-array-wide text-3xl text-slate-200">Create New Journal Entry</div>
           <CloseButton onClick={OnClose} className="h-full! w-auto! aspect-square" />
         </div>
-        <div className="fixed w-full h-1/12 bg-stone-900 bottom-0 rounded-b-md flex items-center justify-between object-center">
-          <div className="flex justify-center items-center">
-            <div className="flex items-center gap-1 rounded-lg bg-stone-950 p-1 border border-stone-800 ml-1">
+        <div className="dropup-box-for-extras-button bottom-[calc(100%/12)]  bg-stone-900 fixed w-46 left-30.5 border border-b-0 border-stone-900 flex flex-col justify-center rounded-t-md">
+          <div className="p-1 text-slate-300">Hello there</div>
+          <div className="p-1 text-slate-300">Hello there</div>
+          <div className="p-1 text-slate-300">Hello there</div>
+          <div className="w-full bg-stone-700 h-6 text-slate-300 z-6 flex items-center justify-center rounded-t-md bottom-0 gap-1">
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              viewBox="0 0 32 12"
+              fill="currentColor"
+              className={`w-8 h-3 transition-colors duration-100 ${
+              isActive ? "text-amber-400" : "text-stone-700"}`}>
+                <rect width="32" height="12" rx="2" />
+            </svg>
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              viewBox="0 0 32 12"
+              fill="currentColor"
+              className={`w-8 h-3 transition-colors duration-100 ${
+              isActive ? "text-amber-400" : "text-stone-700"}`}>
+                <rect width="32" height="12" rx="2" />
+            </svg>
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              viewBox="0 0 32 12"
+              fill="currentColor"
+              className={`w-8 h-3 transition-colors duration-100 ${
+              isActive ? "text-amber-400" : "text-stone-700"}`}>
+                <rect width="32" height="12" rx="2" />
+            </svg>
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              viewBox="0 0 32 12"
+              fill="currentColor"
+              className={`w-8 h-3 transition-colors duration-100 ${
+              isActive ? "text-amber-400" : "text-stone-700"}`}>
+                <rect width="32" height="12" rx="2" />
+            </svg>
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              viewBox="0 0 32 12"
+              fill="currentColor"
+              className={`w-8 h-3 transition-colors duration-100 ${
+              isActive ? "text-amber-400" : "text-stone-700"}`}>
+                <rect width="32" height="12" rx="2" />
+            </svg>
+          </div>
+        </div>
+        <div className="footer fixed w-full h-1/12 bg-stone-900 bottom-0 rounded-b-md flex items-center justify-between object-center">
+          <div className="buttons-div flex justify-center items-center">
+            <div className="style-buttons flex items-center gap-1 rounded-lg bg-stone-950 p-1 border border-stone-800 ml-1">
               <button
                 type="button"
                 title="Bold"
@@ -140,7 +188,7 @@ export function Write({Toggle,OnClose}){
                 U
               </button>
             </div>
-            <div className="flex items-center gap-1 rounded-lg bg-stone-950 p-1 border border-stone-800 ml-1">
+            <div className="extras-button flex items-center gap-1 rounded-lg bg-stone-950 p-1 border border-stone-800 ml-1">
               <button
                 type="button"
                 title="Add Photo/Video"
