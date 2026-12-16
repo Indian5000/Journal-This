@@ -142,7 +142,7 @@ export function Write({Toggle,OnClose}){
           <div className="p-1 text-stone-200">Hello there</div>
           <div className="p-1 text-stone-200">Hello there</div>
         </div>
-        <div className={`indicator-bar-for-dropup bg-stone-950 h-6 ${Format.dropup? "translate-y-full delay-100 duration-250":"translate-0 duration-200"} text-stone-200 flex items-center justify-center rounded-t-md gap-1 border border-stone-800 bottom-[calc(100%/12)] fixed w-46 left-30.5`}>
+        <div className={`indicator-bar-for-dropup bg-stone-950 h-6 ${Format.dropup? "translate-y-full delay-100 duration-250":"translate-0 duration-200"} text-stone-200 flex items-center justify-center rounded-t-md gap-1 border border-b-0 border-stone-800 bottom-[calc(100%/12)] fixed w-46 left-30.5`}>
             <svg
               xmlns="http://www.w3.org/2000/svg"
               viewBox="0 0 32 12"
