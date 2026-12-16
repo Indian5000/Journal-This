@@ -100,6 +100,7 @@ export function Write({Toggle,OnClose}){
       voice: false,
       music: false,
       doodle: false,
+      dropup: true,
     });
     function FormatKey(key){
       const cp={
@@ -111,6 +112,7 @@ export function Write({Toggle,OnClose}){
         voice: Format.voice,
         music: Format.music,
         doodle: Format.doodle,
+        dropup: Format.dropup,
       }
       cp[key]=!cp[key];
       if(cp[key])
@@ -120,23 +122,27 @@ export function Write({Toggle,OnClose}){
         cp["time"]=false,
         cp["music"]=false,
         cp["doodle"]=false,
-        cp[key]=true
+        cp[key]=true,
+        cp["dropup"]=cp.dropup?false:false
+      }
+      else{
+        cp["dropup"]=true
       }
       setformat(cp);
     }
   return(
     <div className={`fixed ${Toggle?"opacity-100 pointer-events-auto":"opacity-0 pointer-events-none"} duration-150 h-screen w-screen bg-black/70 z-420 backdrop-blur-[2px]`}>
-      <div className={`fixed ${Toggle?"scale-100":"scale-90"} duration-100 top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 h-6/7 w-6/7 flex-row object-center bg-stone-950 rounded-lg z-421 border-stone-700 border shadow-mist-800 shadow`}>
+      <div className={`fixed ${Toggle?"scale-100":"scale-90"} overflow-hidden duration-100 top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 h-6/7 w-6/7 flex-row object-center bg-stone-950 rounded-lg z-421 border-stone-700 border shadow-mist-800 shadow`}>
         <div className="header fixed bg-stone-900 w-full h-1/11 rounded-t-lg flex items-center justify-between">
           <div className="p-2 font-array-wide text-3xl text-slate-200">Create New Journal Entry</div>
           <CloseButton onClick={OnClose} className="h-full! w-auto! aspect-square" />
         </div>
-        <div className="dropup-box-for-extras-button bottom-[calc(100%/12)]  bg-stone-900 fixed w-46 left-30.5 pb-6 border border-b-0 border-stone-800 flex flex-col justify-center rounded-t-md">
+        <div className={`dropup-box-for-extras-button bottom-[calc(100%/12)] ${Format.dropup? "translate-y-full duration-200":"translate-0 delay-100 duration-250"} bg-stone-900 fixed w-46 left-30.5 pb-6 border border-b-0 border-stone-800 flex flex-col justify-center rounded-t-md`}>
           <div className="p-1 text-stone-200">Hello there</div>
           <div className="p-1 text-stone-200">Hello there</div>
           <div className="p-1 text-stone-200">Hello there</div>
         </div>
-        <div className="indicator-bar-for-dropup bg-stone-950 h-6 text-stone-200 z-6 flex items-center justify-center rounded-t-md gap-1 border border-stone-800 bottom-[calc(100%/12)] fixed w-46 left-30.5">
+        <div className={`indicator-bar-for-dropup bg-stone-950 h-6 ${Format.dropup? "translate-y-full delay-100 duration-250":"translate-0 duration-200"} text-stone-200 flex items-center justify-center rounded-t-md gap-1 border border-stone-800 bottom-[calc(100%/12)] fixed w-46 left-30.5`}>
             <svg
               xmlns="http://www.w3.org/2000/svg"
               viewBox="0 0 32 12"
