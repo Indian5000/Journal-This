@@ -90,11 +90,6 @@ export function Write({Toggle,OnClose}){
   const ButtBase    = "inline-flex size-8 items-center justify-center rounded-md border font-mono text-base shadow-md shadow-black/70 transition-all duration-100 cursor-pointer  active:translate-y-0.5 active:shadow-none active:inset-shadow-sm active:inset-shadow-black/80";
   const ButtActive  = "bg-amber-500/15 text-amber-400 border-amber-500/40 border-t-amber-400/60 hover:bg-amber-500/20";
   const ButtIdle    = "bg-stone-900 text-stone-400 border-stone-800 border-t-stone-700 hover:bg-stone-800 hover:text-stone-100";
-  const isActiveCam = false
-  const isActiveTime = false
-  const isActiveVoice = false
-  const isActiveMusic = false
-  const isActiveDoodle = false
   const [Format, setformat]=
     useState({
       bold:false,
