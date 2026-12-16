@@ -90,8 +90,13 @@ export function Write({Toggle,OnClose}){
   const ButtBase    = "inline-flex size-8 items-center justify-center rounded-md border font-mono text-base shadow-md shadow-black/70 transition-all duration-100 cursor-pointer  active:translate-y-0.5 active:shadow-none active:inset-shadow-sm active:inset-shadow-black/80";
   const ButtActive  = "bg-amber-500/15 text-amber-400 border-amber-500/40 border-t-amber-400/60 hover:bg-amber-500/20";
   const ButtIdle    = "bg-stone-900 text-stone-400 border-stone-800 border-t-stone-700 hover:bg-stone-800 hover:text-stone-100";
-  const [Format, setformat]=
-    useState({
+  const getSlideClass = (i) => {
+    const base= "col-start-1 row-start-1 w-full p-1 text-stone-200 transition-all duration-200 ease-out";
+    if(i===tabIndex)return`${base} translate-x-0 opacity-100`;
+    if(i<tabIndex)return`${base} -translate-x-full opacity-0 pointer-events-none`;
+    return`${base} translate-x-full opacity-0 pointer-events-none`;
+  };
+  const [Format, setformat]=useState({
       bold:false,
       italic:false,
       underline: false,
@@ -151,10 +156,35 @@ export function Write({Toggle,OnClose}){
           <div className="p-2 font-array-wide text-3xl text-slate-200">Create New Journal Entry</div>
           <CloseButton onClick={OnClose} className="h-full! w-auto! aspect-square" />
         </div>
-        <div onClick={(e) => e.stopPropagation()} className={`dropup-box-for-extras-button bottom-[calc(100%/12)] ${Format.dropup? "translate-y-full duration-200":"translate-0 delay-100 duration-250"} bg-stone-900 fixed w-46 left-30.5 pb-6 border border-b-0 border-stone-800 flex flex-col justify-center rounded-t-md`}>
-          <div className="p-1 text-stone-200">Hello there</div>
-          <div className="p-1 text-stone-200">Hello there</div>
-          <div className="p-1 text-stone-200">Hello there</div>
+        <div onClick={(e) => e.stopPropagation()} className={`dropup-box-for-extras-button bottom-[calc(100%/12)] ${Format.dropup? "translate-y-full duration-200":"translate-0 delay-100 duration-250"} bg-stone-900 fixed w-46 left-30.5 pb-6 border border-b-0 border-stone-800 flex flex-col justify-center rounded-t-md overflow-hidden`}>
+          <div className="grid overflow-hidden">
+            <div className={getSlideClass(0)}>
+              <div>Hello there</div>
+              <div>Hello there</div>
+              <div>Hello there</div>
+            </div>
+            <div className={getSlideClass(1)}>
+              <div>Hello there</div>
+              <div>Hello there</div>
+              <div>Hello there</div>
+              <div>Hello there</div>
+            </div>
+            <div className={getSlideClass(2)}>
+              <div>Hello here</div>
+              <div>Hello here</div>
+              <div>Hello here</div>
+            </div>
+            <div className={getSlideClass(3)}>
+              <div>Hello here</div>
+              <div>Hello there</div>
+              <div>Hello gone</div>
+            </div>
+            <div className={getSlideClass(4)}>
+              <div>Hello there</div>
+              <div>Hello there</div>
+              <div>Hello there</div>
+            </div>
+          </div>
         </div>
         <div onClick={(e) => e.stopPropagation()} className={`indicator-bar-for-dropup bg-stone-950 h-6 ${Format.dropup? "translate-y-full delay-100 duration-250":"translate-0 duration-200"} text-stone-200 flex items-center justify-center rounded-t-md gap-1 border border-b-0 border-stone-800 bottom-[calc(100%/12)] fixed w-46 left-30.5`}>
             <svg
