@@ -113,17 +113,18 @@ export function Write({Toggle,OnClose}){
           <div className="p-2 font-array-wide text-3xl text-slate-200">Create New Journal Entry</div>
           <CloseButton onClick={OnClose} className="h-full! w-auto! aspect-square" />
         </div>
-        <div className="dropup-box-for-extras-button bottom-[calc(100%/12)]  bg-stone-900 fixed w-46 left-30.5 border border-b-0 border-stone-900 flex flex-col justify-center rounded-t-md">
-          <div className="p-1 text-slate-300">Hello there</div>
-          <div className="p-1 text-slate-300">Hello there</div>
-          <div className="p-1 text-slate-300">Hello there</div>
-          <div className="w-full bg-stone-700 h-6 text-slate-300 z-6 flex items-center justify-center rounded-t-md bottom-0 gap-1">
+        <div className="dropup-box-for-extras-button bottom-[calc(100%/12)]  bg-stone-900 fixed w-46 left-30.5 pb-6 border border-b-0 border-stone-800 flex flex-col justify-center rounded-t-md">
+          <div className="p-1 text-stone-200">Hello there</div>
+          <div className="p-1 text-stone-200">Hello there</div>
+          <div className="p-1 text-stone-200">Hello there</div>
+        </div>
+        <div className="bg-stone-950 h-6 text-stone-200 z-6 flex items-center justify-center rounded-t-md gap-1 border border-stone-800 bottom-[calc(100%/12)] fixed w-46 left-30.5">
             <svg
               xmlns="http://www.w3.org/2000/svg"
               viewBox="0 0 32 12"
               fill="currentColor"
               className={`w-8 h-3 transition-colors duration-100 ${
-              isActive ? "text-amber-400" : "text-stone-700"}`}>
+              isActive ? "text-amber-400" : "text-stone-800"}`}>
                 <rect width="32" height="12" rx="2" />
             </svg>
             <svg
@@ -131,7 +132,7 @@ export function Write({Toggle,OnClose}){
               viewBox="0 0 32 12"
               fill="currentColor"
               className={`w-8 h-3 transition-colors duration-100 ${
-              isActive ? "text-amber-400" : "text-stone-700"}`}>
+              isActive ? "text-amber-400" : "text-stone-800"}`}>
                 <rect width="32" height="12" rx="2" />
             </svg>
             <svg
@@ -139,7 +140,7 @@ export function Write({Toggle,OnClose}){
               viewBox="0 0 32 12"
               fill="currentColor"
               className={`w-8 h-3 transition-colors duration-100 ${
-              isActive ? "text-amber-400" : "text-stone-700"}`}>
+              isActive ? "text-amber-400" : "text-stone-800"}`}>
                 <rect width="32" height="12" rx="2" />
             </svg>
             <svg
@@ -147,7 +148,7 @@ export function Write({Toggle,OnClose}){
               viewBox="0 0 32 12"
               fill="currentColor"
               className={`w-8 h-3 transition-colors duration-100 ${
-              isActive ? "text-amber-400" : "text-stone-700"}`}>
+              isActive ? "text-amber-400" : "text-stone-800"}`}>
                 <rect width="32" height="12" rx="2" />
             </svg>
             <svg
@@ -155,11 +156,10 @@ export function Write({Toggle,OnClose}){
               viewBox="0 0 32 12"
               fill="currentColor"
               className={`w-8 h-3 transition-colors duration-100 ${
-              isActive ? "text-amber-400" : "text-stone-700"}`}>
+              isActive ? "text-amber-400" : "text-stone-800"}`}>
                 <rect width="32" height="12" rx="2" />
             </svg>
           </div>
-        </div>
         <div className="footer fixed w-full h-1/12 bg-stone-900 bottom-0 rounded-b-md flex items-center justify-between object-center">
           <div className="buttons-div flex justify-center items-center">
             <div className="style-buttons flex items-center gap-1 rounded-lg bg-stone-950 p-1 border border-stone-800 ml-1">
