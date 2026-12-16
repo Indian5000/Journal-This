@@ -102,6 +102,8 @@ export function Write({Toggle,OnClose}){
       doodle: false,
       dropup: true,
     });
+    const tabs=["camera","time","voice","music","doodle"];
+    const [tabIndex,setTab]= useState(0);
     function FormatKey(key){
       const isExtra = key !== "bold" && key !== "italic" && key !== "underline" && key;
       const cp={
@@ -134,7 +136,8 @@ export function Write({Toggle,OnClose}){
         cp["music"]=false,
         cp["doodle"]=false,
         cp[key]=true,
-        cp["dropup"]=cp.dropup?false:false
+        cp["dropup"]=false,
+        setTab(tabs.indexOf(key))
       }
       else if(isExtra && !cp[key]){
         cp["dropup"]=true
