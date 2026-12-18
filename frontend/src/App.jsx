@@ -159,25 +159,54 @@ export function Write({Toggle,OnClose}){
         <div onClick={(e) => e.stopPropagation()} className={`dropup-box-for-extras-button bottom-[calc(100%/12)] ${Format.dropup? "translate-y-full duration-200":"translate-0 delay-100 duration-250"} bg-stone-900 fixed w-46 left-30.5 pb-6 border border-b-0 border-stone-800 flex flex-col justify-center rounded-t-md overflow-hidden`}>
           <div className="grid overflow-hidden">
             <div className={getSlideClass(0)}>
-              <div>Hello there</div>
-              <div>Hello there</div>
-              <div>Hello there</div>
+              <div>
+                <button
+                  type="button"
+                  className={`${ButtBase} flex w-full justify-between border-stone-700`}
+                >
+                  From Camera
+                  <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="size-4">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M17.25 8.25 21 12m0 0-3.75 3.75M21 12H3" />
+                  </svg>
+                </button>
+              </div>
+              <div className="pt-2">
+                <button
+                  type="button"
+                  className={`${ButtBase} flex w-full justify-between border-stone-700`}
+                >
+                  From File
+                </button>
+              </div>
             </div>
-            <div className={getSlideClass(1)}>
-              <div>Hello there</div>
-              <div>Hello there</div>
-              <div>Hello there</div>
-              <div>Hello there</div>
+            <div className={`${getSlideClass(1)}`}>
+              <div className="font-array text-5xl pl-2.5">
+                2:40 PM
+              </div>
+              <div className="grid grid-cols-2 gap-1.5 w-full mt-2">
+                <button className={`${ButtBase} flex w-full border-stone-700`}>
+                  +1hr
+                </button>
+                <button className={`${ButtBase} flex w-full border-stone-700`}>
+                  -1hr
+                </button>
+                <button className={`${ButtBase} flex w-full border-stone-700`}>
+                  +1min
+                </button>
+                <button className={`${ButtBase} flex w-full border-stone-700`}>
+                  -1min
+                </button>
+              </div>
             </div>
             <div className={getSlideClass(2)}>
-              <div>Hello here</div>
-              <div>Hello here</div>
-              <div>Hello here</div>
+              <div>Not now</div>
+              <div>Not now</div>
+              <div>Not now</div>
             </div>
             <div className={getSlideClass(3)}>
-              <div>Hello here</div>
-              <div>Hello there</div>
-              <div>Hello gone</div>
+              <div>Not now</div>
+              <div>Not now</div>
+              <div>Not now</div>
             </div>
             <div className={getSlideClass(4)}>
               <div>Hello there</div>
