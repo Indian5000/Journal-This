@@ -93,8 +93,8 @@ export function Write({Toggle,OnClose}){
   const getSlideClass = (i) => {
     const base= "col-start-1 row-start-1 w-full p-1 text-stone-200 transition-all duration-200 ease-out";
     if(i===tabIndex)return`${base} translate-x-0 opacity-100`;
-    if(i<tabIndex)return`${base} -translate-x-full opacity-0 pointer-events-none`;
-    return`${base} translate-x-full opacity-0 pointer-events-none`;
+    if(i<tabIndex)return`${base} -translate-x-full h-0 overflow-hidden opacity-0 pointer-events-none`;
+    return`${base} translate-x-full h-0 overflow-hidden opacity-0 pointer-events-none`;
   };
   const [Format, setformat]=useState({
       bold:false,
