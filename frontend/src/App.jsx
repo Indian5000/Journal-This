@@ -86,6 +86,12 @@ export function SaveButton({ onClick, className = "" }) {
   );
 }
 export function Write({Toggle,OnClose}){
+  //time reset button logic
+  function resetTime() {
+    const now = new Date();
+    setHour(now.getHours());
+    setMin(now.getMinutes());
+  }
   //time logic for timestamp card
     const [mins,setMin]= useState(()=> new Date().getMinutes())
     const [hours,setHour]= useState(()=> new Date().getHours())
@@ -270,6 +276,17 @@ export function Write({Toggle,OnClose}){
                 </button>
                 <button className={`${ButtBase} flex w-full border-stone-700`} onPointerDown={()=> Min("sub")} onPointerUp={()=> Min("up")} onPointerLeave={() => Min("up")} onPointerCancel={() => Min("up")}>
                   -1min
+                </button>
+              </div>
+              <div className="flex items-center gap-1 pt-1">
+                <button className={`${ButtBase} border-amber-600 bg-amber-400 text-stone-950 text-center flex-1 text-4xl font-semibold`}>
+                  Add
+                </button>
+                <button className={`${ButtBase} border-stone-700`} onClick={resetTime}>
+                  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width={24} height={24} color={"currentColor"} fill={"none"}>
+                    <path d="M20.4879 15C19.2524 18.4956 15.9187 21 12 21C7.02943 21 3 16.9706 3 12C3 7.02943 7.02943 3 12 3C15.7292 3 18.9286 5.26806 20.2941 8.5" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"></path>
+                    <path d="M15 9H18C19.4142 9 20.1213 9 20.5607 8.56066C21 8.12132 21 7.41421 21 6V3" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"></path>
+                  </svg>
                 </button>
               </div>
             </div>
