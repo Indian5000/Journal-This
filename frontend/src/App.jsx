@@ -109,6 +109,56 @@ export function Write({Toggle,OnClose}){
     });
     const tabs=["camera","time","voice","music","doodle"];
     const [tabIndex,setTab]= useState(0);
+    //time logic for timestamp card
+    const [mins,setMin]= useState(()=> new Date().getMinutes())
+    const [hours,setHour]= useState(()=> new Date().getHours())
+    let holdFlagHour= useRef(false);
+    let holdFlagMin= useRef(false);
+    function sleep(ms) {
+      return new Promise(function (resolve) {
+        setTimeout(resolve, ms);
+      });
+    }
+    async function Hour(type){
+      if(type!="up"){
+        const id = Date.now();
+        holdFlagHour.current=id;
+        (type=="add")?addHour():subHour();
+        await sleep(400);
+        while(holdFlagHour.current===id){
+          (type=="add")?addHour():subHour();
+          await sleep(80);
+        }
+      }else{
+        holdFlagHour.current=false;
+      }
+    }
+    function setMins(){
+      if(mins===59){
+        setHour(hours+1);
+        setMin(0);
+      }else{
+        setMin(mins+1)
+      }
+    }
+    function subHour() {
+      setHour((h) => {
+        if (h === 0) {
+          return 23;
+        } else {
+          return h - 1;
+        }
+      });
+    }
+    function addHour() {
+      setHour((h) => {
+        if (h === 23) {
+          return 0;
+        } else {
+          return h + 1;
+        }
+      });
+    }
     function FormatKey(key){
       const isExtra = key !== "bold" && key !== "italic" && key !== "underline" && key;
       const cp={
@@ -181,19 +231,19 @@ export function Write({Toggle,OnClose}){
             </div>
             <div className={`${getSlideClass(1)}`}>
               <div className="font-array text-5xl text-center w-full">
-                01:00
+                {(hours<10)?"0"+hours:hours}:{(mins<10)?"0"+mins:mins}
               </div>
               <div className="grid grid-cols-2 gap-1.5 w-full mt-2">
-                <button className={`${ButtBase} flex w-full border-stone-700`}>
+                <button className={`${ButtBase} flex w-full border-stone-700`} onPointerDown={()=> Hour("add")} onPointerUp={()=> Hour("up")}>
                   +1hr
                 </button>
-                <button className={`${ButtBase} flex w-full border-stone-700`}>
+                <button className={`${ButtBase} flex w-full border-stone-700`} onClick={()=> setMin(mins+1)}>
                   +1min
                 </button>
-                <button className={`${ButtBase} flex w-full border-stone-700`}>
+                <button className={`${ButtBase} flex w-full border-stone-700` } onPointerDown={()=> Hour("sub")} onPointerUp={()=> Hour("up")}>
                   -1hr
                 </button>
-                <button className={`${ButtBase} flex w-full border-stone-700`}>
+                <button className={`${ButtBase} flex w-full border-stone-700`} onClick={()=> setMin(mins-1)}>
                   -1min
                 </button>
               </div>
