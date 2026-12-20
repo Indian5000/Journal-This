@@ -86,30 +86,7 @@ export function SaveButton({ onClick, className = "" }) {
   );
 }
 export function Write({Toggle,OnClose}){
-  //Formatting Buttons and Extras Buttons(Extras using only Base and Idle)
-  const ButtBase    = "inline-flex size-8 items-center justify-center rounded-md border font-mono text-base shadow-md shadow-black/70 transition-all duration-100 cursor-pointer  active:translate-y-0.5 active:shadow-none active:inset-shadow-sm active:inset-shadow-black/80";
-  const ButtActive  = "bg-amber-500/15 text-amber-400 border-amber-500/40 border-t-amber-400/60 hover:bg-amber-500/20";
-  const ButtIdle    = "bg-stone-900 text-stone-400 border-stone-800 border-t-stone-700 hover:bg-stone-800 hover:text-stone-100";
-  const getSlideClass = (i) => {
-    const base= "col-start-1 row-start-1 w-full p-1 text-stone-200 transition-all duration-200 ease-out";
-    if(i===tabIndex)return`${base} translate-x-0 opacity-100`;
-    if(i<tabIndex)return`${base} -translate-x-full h-0 overflow-hidden opacity-0 pointer-events-none`;
-    return`${base} translate-x-full h-0 overflow-hidden opacity-0 pointer-events-none`;
-  };
-  const [Format, setformat]=useState({
-      bold:false,
-      italic:false,
-      underline: false,
-      camera: false,
-      time: false,
-      voice: false,
-      music: false,
-      doodle: false,
-      dropup: true,
-    });
-    const tabs=["camera","time","voice","music","doodle"];
-    const [tabIndex,setTab]= useState(0);
-    //time logic for timestamp card
+  //time logic for timestamp card
     const [mins,setMin]= useState(()=> new Date().getMinutes())
     const [hours,setHour]= useState(()=> new Date().getHours())
     let holdFlagHour= useRef(false);
@@ -183,6 +160,30 @@ export function Write({Toggle,OnClose}){
         }
       });
     }
+  //Formatting Buttons and Extras Buttons(Extras using only Base and Idle)
+  const ButtBase    = "inline-flex size-8 items-center justify-center rounded-md border font-mono text-base shadow-md shadow-black/70 transition-all duration-100 cursor-pointer  active:translate-y-0.5 active:shadow-none active:inset-shadow-sm active:inset-shadow-black/80";
+  const ButtActive  = "bg-amber-500/15 text-amber-400 border-amber-500/40 border-t-amber-400/60 hover:bg-amber-500/20";
+  const ButtIdle    = "bg-stone-900 text-stone-400 border-stone-800 border-t-stone-700 hover:bg-stone-800 hover:text-stone-100";
+  const getSlideClass = (i) => {
+    const base= "col-start-1 row-start-1 w-full p-1 text-stone-200 transition-all duration-200 ease-out";
+    if(i===tabIndex)return`${base} translate-x-0 opacity-100`;
+    if(i<tabIndex)return`${base} -translate-x-full h-0 overflow-hidden opacity-0 pointer-events-none`;
+    return`${base} translate-x-full h-0 overflow-hidden opacity-0 pointer-events-none`;
+  };
+  const [Format, setformat]=useState({
+      bold:false,
+      italic:false,
+      underline: false,
+      camera: false,
+      time: false,
+      voice: false,
+      music: false,
+      doodle: false,
+      dropup: true,
+    });
+    const tabs=["camera","time","voice","music","doodle"];
+    const [tabIndex,setTab]= useState(0);
+    //logic for button and menu states
     function FormatKey(key){
       const isExtra = key !== "bold" && key !== "italic" && key !== "underline" && key;
       const cp={
