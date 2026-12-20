@@ -133,12 +133,18 @@ export function Write({Toggle,OnClose}){
         holdFlagHour.current=false;
       }
     }
-    function setMins(){
-      if(mins===59){
-        setHour(hours+1);
-        setMin(0);
+    async function Min(type){
+      if(type!="up"){
+        const id = Date.now();
+        holdFlagMin.current=id;
+        (type=="add")?addMin():subMin();
+        await sleep(400);
+        while(holdFlagMin.current===id){
+          (type=="add")?addMin():subMin();
+          await sleep(80);
+        }
       }else{
-        setMin(mins+1)
+        holdFlagMin.current=false;
       }
     }
     function subHour() {
@@ -152,6 +158,24 @@ export function Write({Toggle,OnClose}){
     }
     function addHour() {
       setHour((h) => {
+        if (h === 23) {
+          return 0;
+        } else {
+          return h + 1;
+        }
+      });
+    }
+    function subMin() {
+      setMin((h) => {
+        if (h === 0) {
+          return 23;
+        } else {
+          return h - 1;
+        }
+      });
+    }
+    function addMin() {
+      setMin((h) => {
         if (h === 23) {
           return 0;
         } else {
@@ -237,13 +261,13 @@ export function Write({Toggle,OnClose}){
                 <button className={`${ButtBase} flex w-full border-stone-700`} onPointerDown={()=> Hour("add")} onPointerUp={()=> Hour("up")}>
                   +1hr
                 </button>
-                <button className={`${ButtBase} flex w-full border-stone-700`} onClick={()=> setMin(mins+1)}>
+                <button className={`${ButtBase} flex w-full border-stone-700`} onPointerDown={()=> Min("add")} onPointerUp={()=> Min("up")}>
                   +1min
                 </button>
                 <button className={`${ButtBase} flex w-full border-stone-700` } onPointerDown={()=> Hour("sub")} onPointerUp={()=> Hour("up")}>
                   -1hr
                 </button>
-                <button className={`${ButtBase} flex w-full border-stone-700`} onClick={()=> setMin(mins-1)}>
+                <button className={`${ButtBase} flex w-full border-stone-700`} onPointerDown={()=> Min("sub")} onPointerUp={()=> Min("up")}>
                   -1min
                 </button>
               </div>
