@@ -159,7 +159,7 @@ export function Write({Toggle,OnClose}){
     }
     function addMin() {
       setMin((h) => {
-        if (h === 23) {
+        if (h === 59) {
           return 0;
         } else {
           return h + 1;
