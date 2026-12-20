@@ -258,16 +258,16 @@ export function Write({Toggle,OnClose}){
                 {(hours<10)?"0"+hours:hours}:{(mins<10)?"0"+mins:mins}
               </div>
               <div className="grid grid-cols-2 gap-1.5 w-full mt-2">
-                <button className={`${ButtBase} flex w-full border-stone-700`} onPointerDown={()=> Hour("add")} onPointerUp={()=> Hour("up")}>
+                <button className={`${ButtBase} flex w-full border-stone-700`} onPointerDown={()=> Hour("add")} onPointerUp={()=> Hour("up")} onPointerLeave={() => Hour("up")} onPointerCancel={() => Hour("up")}>
                   +1hr
                 </button>
-                <button className={`${ButtBase} flex w-full border-stone-700`} onPointerDown={()=> Min("add")} onPointerUp={()=> Min("up")}>
+                <button className={`${ButtBase} flex w-full border-stone-700`} onPointerDown={()=> Min("add")} onPointerUp={()=> Min("up")} onPointerLeave={() => Min("up")} onPointerCancel={() => Min("up")}>
                   +1min
                 </button>
-                <button className={`${ButtBase} flex w-full border-stone-700` } onPointerDown={()=> Hour("sub")} onPointerUp={()=> Hour("up")}>
+                <button className={`${ButtBase} flex w-full border-stone-700` } onPointerDown={()=> Hour("sub")} onPointerUp={()=> Hour("up")} onPointerLeave={() => Hour("up")} onPointerCancel={() => Hour("up")}>
                   -1hr
                 </button>
-                <button className={`${ButtBase} flex w-full border-stone-700`} onPointerDown={()=> Min("sub")} onPointerUp={()=> Min("up")}>
+                <button className={`${ButtBase} flex w-full border-stone-700`} onPointerDown={()=> Min("sub")} onPointerUp={()=> Min("up")} onPointerLeave={() => Min("up")} onPointerCancel={() => Min("up")}>
                   -1min
                 </button>
               </div>
