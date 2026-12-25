@@ -237,6 +237,9 @@ export function Write({Toggle,OnClose}){
           <div className="p-2 font-array-wide text-3xl text-slate-200">Create New Journal Entry</div>
           <CloseButton onClick={OnClose} className="h-full! w-auto! aspect-square" />
         </div>
+        <div>
+          
+        </div>
         <div onClick={(e) => e.stopPropagation()} className={`dropup-box-for-extras-button bottom-[calc(100%/12)] ${Format.dropup? "translate-y-full duration-200":"translate-0 delay-100 duration-250"} bg-stone-900 fixed w-46 left-30.5 pb-6 border border-b-0 border-stone-800 flex flex-col justify-center rounded-t-md overflow-hidden`}>
           <div className="grid overflow-hidden">
             <div className={getSlideClass(0)}>
