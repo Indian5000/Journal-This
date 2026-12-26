@@ -233,11 +233,11 @@ export function Write({Toggle,OnClose}){
   return(
     <div onClick={()=>{if(!Format.dropup) FormatKey("dropup");}} className={`fixed ${Toggle?"opacity-100 pointer-events-auto":"opacity-0 pointer-events-none"} duration-150 h-screen w-screen bg-black/70 z-420 backdrop-blur-[2px]`}>
       <div className={`fixed ${Toggle?"scale-100":"scale-90"} overflow-hidden duration-100 top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 h-6/7 w-6/7 flex-row object-center bg-stone-950 rounded-lg z-421 border-stone-700 border shadow-mist-800 shadow`}>
-        <div className="header fixed bg-stone-900 w-full h-1/11 rounded-t-lg flex items-center justify-between">
+        <div className="header fixed bg-stone-900 w-full h-1/11 rounded-t-lg flex items-center justify-between border-b border-stone-700">
           <div className="p-2 font-array-wide text-3xl text-slate-200">Create New Journal Entry</div>
           <CloseButton onClick={OnClose} className="h-full! w-auto! aspect-square" />
         </div>
-        <div>
+        <div className="left bar bg-stone-900 align-top left-0 h-full w-1/12">
           
         </div>
         <div onClick={(e) => e.stopPropagation()} className={`dropup-box-for-extras-button bottom-[calc(100%/12)] ${Format.dropup? "translate-y-full duration-200":"translate-0 delay-100 duration-250"} bg-stone-900 fixed w-46 left-30.5 pb-6 border border-b-0 border-stone-800 flex flex-col justify-center rounded-t-md overflow-hidden`}>
@@ -403,7 +403,7 @@ export function Write({Toggle,OnClose}){
                 <rect width="32" height="12" rx="2" />
             </svg>
           </div>
-        <div className="footer fixed w-full h-1/12 bg-stone-900 bottom-0 rounded-b-md flex items-center justify-between object-center">
+        <div className="footer fixed w-full h-1/12 bg-stone-900 bottom-0 rounded-b-md flex items-center justify-between object-center border-t border-stone-700">
           <div className="buttons-div flex justify-center items-center">
             <div className="style-buttons flex items-center gap-1 rounded-lg bg-stone-950 p-1 border border-stone-800 ml-1">
               <button
