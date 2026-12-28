@@ -1,7 +1,7 @@
 ## Editor:
 
-- [ ] Add left side bar
-- [ ] Add writing area
+- [X] Add left side bar
+- [X] Add writing area
 - [ ] Add lines in writing area
 - [ ] Add timestamp area in the left bar
 - [ ] Wire timpstamp card with timestamp area to insert timestamp into selected line

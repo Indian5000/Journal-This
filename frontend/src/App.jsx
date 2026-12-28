@@ -92,6 +92,7 @@ export function Write({Toggle,OnClose}){
     setHour(now.getHours());
     setMin(now.getMinutes());
   }
+  const [entryText, setEntryText] = useState("");
   //time logic for timestamp card
     const [mins,setMin]= useState(()=> new Date().getMinutes())
     const [hours,setHour]= useState(()=> new Date().getHours())
@@ -237,9 +238,15 @@ export function Write({Toggle,OnClose}){
           <div className="p-2 font-array-wide text-3xl text-slate-200">Create New Journal Entry</div>
           <CloseButton onClick={OnClose} className="h-full! w-auto! aspect-square" />
         </div>
-        <div className="left bar bg-stone-900 align-top left-0 h-full w-1/12">
-          
+        <div className="absolute top-[calc(100%/11)] bottom-[calc(100%/120)] left-0 right-0 flex">
+          <div className="left bar bg-stone-900 w-1/12 h-full border-r border-stone-800">
+            { }
+          </div>
+          { }
+          <textarea value={entryText} onChange={(e) => setEntryText(e.target.value)} className="flex-1 h-full bg-transparent text-stone-200 placeholder:text-stone-600 p-6 text-base leading-relaxed resize-none outline-none overflow-y-auto">
+          </textarea>
         </div>
+        
         <div onClick={(e) => e.stopPropagation()} className={`dropup-box-for-extras-button bottom-[calc(100%/12)] ${Format.dropup? "translate-y-full duration-200":"translate-0 delay-100 duration-250"} bg-stone-900 fixed w-46 left-30.5 pb-6 border border-b-0 border-stone-800 flex flex-col justify-center rounded-t-md overflow-hidden`}>
           <div className="grid overflow-hidden">
             <div className={getSlideClass(0)}>
